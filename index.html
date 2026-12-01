@@ -105,7 +105,8 @@ html.locked .top,html.locked main,html.locked footer,html.locked .cur{visibility
 .hero h1 .l:nth-child(1)>span{animation-delay:1.45s}.hero h1 .l:nth-child(2)>span{animation-delay:1.57s}
 .hero h1 i{font-style:normal}
 .hero h1 .l.s{overflow:visible;margin-top:-.02em}
-.hero h1 .script{display:inline-block;font-size:.62em;line-height:1;transform:rotate(-4deg);transform-origin:left;animation:ink 1.2s var(--ease) 1.95s both;padding:0 .1em .1em 0}
+.hero h1 .l.s{white-space:normal;max-width:60%}
+.hero h1 .script{display:inline-block;font-size:.42em;line-height:1.02;transform:rotate(-3deg);transform-origin:left;animation:ink 1.2s var(--ease) 1.95s both;padding:0 .1em .1em 0}
 @keyframes up{from{transform:translateY(105%)}to{transform:none}}
 @keyframes ink{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -5% -20% 0)}}
 .hero-b{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end;padding-bottom:64px;margin-top:-3vw}
@@ -113,7 +114,7 @@ html.locked .top,html.locked main,html.locked footer,html.locked .cur{visibility
 .hero-c p{margin:0;color:#b6b2ae;font-size:17px}
 .hero-c .row{display:flex;gap:12px;flex-wrap:wrap}
 @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.stack{position:relative;width:min(36vw,440px);aspect-ratio:4/5;margin:-9vw 3vw 0 0;z-index:3;animation:fade 1.1s 1.7s both}
+.stack{position:relative;width:min(36vw,440px);aspect-ratio:4/5;margin:-2.5vw 3vw 0 0;z-index:3;animation:fade 1.1s 1.7s both}
 .plate{position:absolute;inset:0;margin:0;background:#fff;padding:8px 8px 34px;box-shadow:0 30px 60px rgba(0,0,0,.5);transition:transform .9s var(--ease),filter .9s;cursor:pointer}
 .plate img{width:100%;height:100%;object-fit:cover}
 .plate figcaption{position:absolute;left:10px;right:10px;bottom:9px;display:flex;justify-content:space-between;color:var(--ink)}
@@ -419,7 +420,7 @@ legend span{color:var(--red)}
   .nav,.acts .dk{display:none}.burger{display:block}
   .top .wrap{grid-template-columns:auto 1fr auto}.brand{justify-self:center}
   .hero{padding-top:88px}
-  .hero h1{font-size:19.5vw}.hero h1 i{display:block}.hero .meta span:nth-child(1){display:none}.fig .t span+span{display:none}
+  .hero h1{font-size:19.5vw}.hero h1 .l.s{max-width:100%}.hero h1 .script{font-size:.66em;margin-top:.15em}.hero h1 i{display:block}.hero .meta span:nth-child(1){display:none}.fig .t span+span{display:none}
   .hero-b{grid-template-columns:1fr;margin-top:26px;gap:44px;padding-bottom:70px}
   .hero-c{padding-top:0;order:2}
   .stack{width:min(74vw,380px);margin:0 auto}
@@ -486,9 +487,9 @@ legend span{color:var(--red)}
     <div class="wrap">
       <div class="meta mono"><span>Arnabelle</span><span style="color:var(--red2)">Launching 1 January 2027</span><span>Cash on delivery</span></div>
       <h1 class="disp">
-        <span class="l"><span><i>Heart on </i><i>the chest.</i></span></span>
-        <span class="l"><span><i>Lungs on </i><i>the back.</i></span></span>
-        <span class="l s"><span class="script">a bunny on every piece</span></span>
+        <span class="l"><span><i>Above all else</i></span></span>
+        <span class="l"><span><i>guard your heart,</i></span></span>
+        <span class="l s"><span class="script">for everything you do flows from it</span></span>
       </h1>
       <div class="hero-b">
         <div class="hero-c">
@@ -632,7 +633,7 @@ legend span{color:var(--red)}
       <a class="btn" href="#shop">See the pieces <span class="arr">&#8594;</span></a>
     </div>
     <div class="fgrid">
-      <div class="who"><img src="img/bunny.png" alt=""><p>Heart on the chest. Lungs on the back. A bunny on every piece.</p></div>
+      <div class="who"><img src="img/bunny.png" alt=""><p>Above all else guard your heart, for everything you do flows from it.</p></div>
       <div><h4 class="mono">Shop</h4><ul><li><a href="#shop">All pieces</a></li><li><a href="#sets">Sets</a></li><li><a href="#lookbook">Lookbook</a></li><li><a href="#help">Help and FAQ</a></li></ul></div>
       <div><h4 class="mono">You</h4><ul><li><button type="button" data-open="acc">Account</button></li><li><button type="button" data-open="wish">Saved pieces</button></li><li><button type="button" data-open="cart">Cart</button></li></ul></div>
     </div>
