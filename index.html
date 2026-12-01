@@ -279,7 +279,7 @@ dialog.pop[open]{animation:sheet .45s var(--ease)}
 .main.z img{transform:scale(2.1);transition:transform .2s}
 .main .n{position:absolute;left:12px;bottom:12px;background:#fff;padding:5px 9px}
 .info{padding:clamp(64px,7vw,96px) clamp(20px,4vw,60px) 60px;display:flex;flex-direction:column;gap:22px;min-width:0}
-.info h2{font-size:clamp(48px,6vw,96px)}
+.info h2{font-size:clamp(44px,5vw,80px);overflow-wrap:anywhere}
 .info .sub{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .info .sub .price{font-size:17px}
 .sizes{display:flex;gap:8px;flex-wrap:wrap}
@@ -459,7 +459,7 @@ legend span{color:var(--red)}
       </h1>
       <div class="hero-b">
         <div class="hero-c">
-          <p>Three colour stories in steel blue, stone grey and black. 100% cotton, cut wide, signed in script. Prices are released and the shop opens on 1 January 2027.</p>
+          <p>Three colour stories in steel blue, stone grey and black. 100% cotton, cut wide, signed in script. The site launches on 1 January 2027 and sales open on 1 February.</p>
           <div class="cd" id="cd" role="timer" aria-label="Time until launch on 1 January 2027"></div>
           <div class="row">
             <a class="btn" href="#shop">See the pieces <span class="arr">&#8594;</span></a>
@@ -519,7 +519,7 @@ legend span{color:var(--red)}
 
   <section class="strip">
     <div class="wrap">
-      <div class="c rise"><div class="mono" style="color:var(--red)">Payment</div><h3>Cash on delivery</h3><p>From 1 January, order and pay in cash when your pieces arrive.</p></div>
+      <div class="c rise"><div class="mono" style="color:var(--red)">Payment</div><h3>Cash on delivery</h3><p>From 1 February, order and pay in cash when your pieces arrive.</p></div>
       <div class="c rise"><div class="mono" style="color:var(--red)">Account</div><h3>Save your details</h3><p>Sign in to keep your address, saved pieces and order history together.</p></div>
       <div class="c rise"><div class="mono" style="color:var(--red)">Sets</div><h3>Built to pair</h3><p>Every piece is sold on its own and has a matching partner.</p></div>
     </div>
@@ -538,7 +538,7 @@ legend span{color:var(--red)}
       <div><h4 class="mono">You</h4><ul><li><button type="button" data-open="acc">Account</button></li><li><button type="button" data-open="wish">Saved pieces</button></li><li><button type="button" data-open="cart">Cart</button></li></ul></div>
     </div>
     <div class="disp giant" aria-hidden="true">Arnabelle</div>
-    <div class="fbot mono"><span>&copy; 2026 Arnabelle</span><span>100% cotton</span><span>Cash on delivery</span></div>
+    <div class="fbot mono"><span>&copy; 2026 Arnabelle</span><span>Sales open 1 February 2027</span><span>100% cotton</span><span>Cash on delivery</span></div>
   </div>
 </footer>
 
@@ -555,7 +555,7 @@ legend span{color:var(--red)}
       <div><div class="lab mono"><span>Size</span><span id="pdPick" style="color:var(--mute)">Select one</span></div><div class="sizes" id="pdSizes" role="group" aria-label="Size"></div></div>
       <div class="buy"><button class="btn wide" type="button" id="pdAdd" disabled>Select a size</button><button class="heart" type="button" id="pdHeart" aria-label="Save this piece"><svg viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 8.5 1.7c0 6.1-8.5 11.200-8.500 11.200Z"/></svg></button></div>
       <div class="cod" id="pdCod"><i></i>Cash on delivery available at checkout</div>
-      <p class="lock" id="pdLock"><b class="mono">Not on sale yet</b>Prices are released on 1 January 2027 and shopping opens the same day. Tap the heart to save this piece until then.</p>
+      <p class="lock" id="pdLock"><b class="mono">Not on sale yet</b>Sales open on 1 February 2027. Tap the heart to save this piece until then.</p>
       <div>
         <details open><summary class="mono">Details</summary><ul id="pdPoints"></ul></details>
         <details><summary class="mono">Size and fit</summary><p>Cut wide and boxy. The size chart will be added here.</p></details>
@@ -640,7 +640,8 @@ legend span{color:var(--red)}
 
 <script>
 /* ===== EDIT HERE ===== prices in AED as numbers (null shows "AED —"), sizes, delivery fee (null = "To be confirmed") */
-const CURRENCY = "AED";
+const CURRENCY = "$";                               // prices are in US dollars
+const SALES = new Date("2027-02-01T00:00:00+04:00");   // sales open, UAE time
 const SIZES = ["S","M","L","XL"];
 const DELIVERY_FEE = null;
 const SETS = {
@@ -649,22 +650,22 @@ const SETS = {
   black: {name:"Black", color:"Black",      hex:"#0a0a0b", img:"black-w-front",line:"Pullover hoodie and balloon sweatpants in black. Lungs across the back, script down the leg."}
 };
 const PRODUCTS = [
-  {id:"blue-shirt", no:"01", set:"blue", name:"Zip Shirt", price:null, mate:"blue-shorts",
+  {id:"blue-shirt", no:"01", set:"blue", name:"Zip Shirt", price:80, stock:"50 to 60", mate:"blue-shorts",
    imgs:["blue-m-front","blue-w-front","blue-w-open","blue-m-back","blue-w-back","blue-heart","blue-shirt-back-flat"],
    points:["Short sleeve, full zip, boxy cut","Double white stripes at the sleeves, hem and back yoke","Heart print with script on the chest","Arnabelle embroidered across the back, bunny at the hem"]},
-  {id:"blue-shorts", no:"02", set:"blue", name:"Sweat Shorts", price:null, mate:"blue-shirt",
+  {id:"blue-shorts", no:"02", set:"blue", name:"Sweat Shorts", price:70, stock:"60", mate:"blue-shirt",
    imgs:["blue-w-open","blue-shorts-flat","blue-shorts-emb","blue-shorts-leg","blue-shorts-back-flat","blue-m-front"],
    points:["Shorts with a drawcord","Layered waistband in grey, black and blue","Script embroidery on the right leg","Bunny print on the left leg"]},
-  {id:"grey-hoodie", no:"03", set:"grey", name:"Zip Hoodie", price:null, mate:"grey-pants",
+  {id:"grey-hoodie", no:"03", set:"grey", name:"Zip Hoodie", price:110, stock:"50 to 60", mate:"grey-pants",
    imgs:["grey-w-front","grey-m-front","grey-hoodie-flat","grey-hoodie-heart","grey-hoodie-back-flat","grey-hoodie-script","grey-back-close","grey-m-back"],
    points:["Cropped, boxy zip hoodie","Hood lined in blue","Heart print on the chest, bunny on the sleeve","Tone on tone Arnabelle script across the back"]},
-  {id:"grey-pants", no:"04", set:"grey", name:"Balloon Sweatpants", price:null, mate:"grey-hoodie",
+  {id:"grey-pants", no:"04", set:"grey", name:"Balloon Sweatpants", price:100, stock:"50 to 60", mate:"grey-hoodie",
    imgs:["grey-side-hood","grey-m-side","grey-pants-flat","grey-pants-back-flat","grey-waist-close","grey-waist-back","grey-waist-w","grey-back-hood"],
    points:["Wide balloon leg","Twin blue stripes down each side, blue pocket trims","Layered waistband with embroidered script at the back","Bunny print at the hem"]},
-  {id:"black-hoodie", no:"05", set:"black", name:"Lungs Hoodie", price:null, mate:"black-pants",
+  {id:"black-hoodie", no:"05", set:"black", name:"Lungs Hoodie", price:105, stock:"50 to 60", mate:"black-pants",
    imgs:["black-w-front","black-m-front","black-hoodie-flat","black-hoodie-back-flat","black-m-back","black-lungs","black-bunny","black-m-sit"],
    points:["Cropped, boxy pullover with kangaroo pocket","Hood lined in blue","Lungs printed in blue across the back","White bunny embroidery on the pocket"]},
-  {id:"black-pants", no:"06", set:"black", name:"Balloon Sweatpants", price:null, mate:"black-hoodie",
+  {id:"black-pants", no:"06", set:"black", name:"Balloon Sweatpants", price:90, stock:"50 to 60", mate:"black-hoodie",
    imgs:["black-m-side","black-side-hood","black-pants-flat","black-pants-back-flat","black-m-sit","black-w-stool"],
    points:["Wide balloon leg with curved contrast-stitch seams","Arnabelle script embroidered down the right leg","Blue bunny on the back pocket","Elastic waist"]}
 ];
@@ -688,9 +689,10 @@ const DESC = {
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const src = n => "img/" + n + ".jpg";
-const OPEN = () => Date.now() >= LAUNCH;   // shopping unlocks by itself at launch
-const LOCK_MSG = "Prices are released on 1 January 2027. Shopping opens then.";
-const money = v => v == null ? (OPEN() ? CURRENCY + " —" : "Price on 1 Jan") : CURRENCY + " " + v.toLocaleString("en-AE");
+const OPEN = () => Date.now() >= SALES;   // shopping unlocks by itself at launch
+const LOCK_MSG = "Sales open on 1 February 2027. Save it until then.";
+const money = v => v == null ? "Price soon" : CURRENCY + v.toLocaleString("en-US");
+const pcs = p => p.stock + " pieces available";
 const byId = id => PRODUCTS.find(p => p.id === id);
 const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const k in attrs) { const v = attrs[k]; if (v == null || v === false) continue; if (k === "text") e.textContent = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); } kids.flat().forEach(k => k != null && k !== false && e.append(k)); return e; };
 const HEART = '<svg viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.3 4.3 0 0 1 12 7.600a4.300 4.300 0 0 1 8.500 1.700c0 6.100-8.500 11.200-8.500 11.200Z"/></svg>';
@@ -725,7 +727,7 @@ $("#stack").addEventListener("click", shuffle);
 if (!matchMedia("(prefers-reduced-motion:reduce)").matches) setInterval(() => { if (!document.hidden && !$("dialog[open]")) shuffle(); }, 3600);
 
 /* ticker */
-{ const parts = [["Launching","1 January 2027"],["Fig. 01","The heart"],["Fig. 02","The lungs"],["Fig. 03","The bunny"],["Fig. 04","The script"],["Fabric","100% cotton"]]; for (let r = 0; r < 2; r++) parts.forEach(([a,b]) => $("#tick").append(el("span",{}, el("em",{text:a}), b))); }
+{ const parts = [["Launching","1 January 2027"],["Sales open","1 February 2027"],["Fig. 01","The heart"],["Fig. 02","The lungs"],["Fig. 03","The bunny"],["Fig. 04","The script"],["Fabric","100% cotton"]]; for (let r = 0; r < 2; r++) parts.forEach(([a,b]) => $("#tick").append(el("span",{}, el("em",{text:a}), b))); }
 
 /* launch countdown */
 function tickCd(){ const c = $("#cd"), ms = LAUNCH - Date.now();
@@ -753,9 +755,9 @@ function renderGrid(){ const g = $("#grid"); g.replaceChildren(); const list = P
     g.append(el("article",{class:"card rise"},
       el("div",{class:"ph"},
         el("button",{class:"open",type:"button","data-cur":"View","aria-label":"View "+p.name+", "+SETS[p.set].color,onclick:()=>openProduct(p.id)}, el("span",{class:"no mono",text:"N° "+p.no}), el("img",{src:src(p.imgs[0]),alt:"",loading:"lazy"}), el("img",{src:src(p.imgs[1]),alt:"",loading:"lazy"})),
-        el("div",{class:"quick","aria-label":"Quick add"}, el("span",{class:"mono",text:OPEN()?"Quick add":"From 1 Jan"}), SIZES.map(z => el("button",{type:"button",text:z,"aria-label":"Add size "+z,onclick:()=>addToCart(p.id,z)})))),
+        el("div",{class:"quick","aria-label":"Quick add"}, el("span",{class:"mono",text:OPEN()?"Quick add":"From 1 Feb"}), SIZES.map(z => el("button",{type:"button",text:z,"aria-label":"Add size "+z,onclick:()=>addToCart(p.id,z)})))),
       h,
-      el("div",{class:"meta"}, el("h3",{text:p.name}), el("div",{class:"price",text:money(p.price)}), el("div",{class:"col",text:SETS[p.set].color})))); }); }
+      el("div",{class:"meta"}, el("h3",{text:p.name}), el("div",{class:"price",text:money(p.price)}), el("div",{class:"col",text:SETS[p.set].color}), el("div",{class:"mono",style:"color:var(--red);text-align:right",text:p.stock+" pcs"})))); }); }
 
 /* sets */
 let activeSet = "blue";
@@ -785,8 +787,8 @@ function setShot(i){ const p = current; shot = (i + p.imgs.length) % p.imgs.leng
 function openProduct(id){ current = byId(id); size = null; const p = current, s = SETS[p.set];
   $("#pdNo").textContent = "N° " + p.no + " / " + s.name + " set"; $("#pdName").textContent = p.name; $("#pdCol").textContent = s.color; $("#pdPrice").textContent = money(p.price);
   $("#pdDesc").textContent = DESC[p.id];
-  $("#pdSpec").replaceChildren(...[["Fabric",FABRIC],["Colour",s.color]].map(([a,b]) => el("span",{style:"border:1px solid var(--line);padding:8px 12px;background:#fff"}, el("span",{style:"color:var(--mute)",text:a+" "}), b)));
-  $("#pdPoints").replaceChildren(...["Fabric: "+FABRIC, "Colour: "+s.color, ...p.points].map(t => el("li",{text:t})));
+  $("#pdSpec").replaceChildren(...[["Fabric",FABRIC],["Colour",s.color],["Stock",p.stock+" pieces"]].map(([a,b]) => el("span",{style:"border:1px solid var(--line);padding:8px 12px;background:#fff"}, el("span",{style:"color:var(--mute)",text:a+" "}), b)));
+  $("#pdPoints").replaceChildren(...["Fabric: "+FABRIC, "Colour: "+s.color, "Limited run: "+pcs(p), ...p.points].map(t => el("li",{text:t})));
   $("#pdThumbs").replaceChildren(...p.imgs.map((n,i) => el("button",{type:"button","aria-label":"Photo "+(i+1),onclick:()=>setShot(i)}, el("img",{src:src(n),alt:""}))));
   setShot(0); renderSizes();
   const h = $("#pdHeart"); h.dataset.heart = p.id; h.setAttribute("aria-pressed", String(wish.includes(p.id)));
@@ -812,7 +814,7 @@ function line(k, q, edit){ const [id,sz] = k.split("|"), p = byId(id); const ch 
       edit && el("button",{class:"rm",type:"button",text:"Remove",onclick:()=>{delete cart[k];store.set("cart",cart);renderCart();}})),
     el("div",{class:"price",text:p.price==null?money(null):money(p.price*q)})); }
 function renderCart(){ const keys = Object.keys(cart), box = $("#items"); box.replaceChildren(...keys.map(k => line(k, cart[k], true)));
-  if (!keys.length) box.append(el("div",{class:"empty"}, el("img",{src:"img/bunny.png",alt:""}), el("div",{text:OPEN()?"Your cart is empty.":"Shopping opens on 1 January 2027, when prices are released. Save the pieces you like until then."}), el("button",{class:"btn dark",type:"button",text:"See the pieces",onclick:()=>{$("#cart").close();$("#shop").scrollIntoView();}})));
+  if (!keys.length) box.append(el("div",{class:"empty"}, el("img",{src:"img/bunny.png",alt:""}), el("div",{text:OPEN()?"Your cart is empty.":"Sales open on 1 February 2027. Save the pieces you like until then."}), el("button",{class:"btn dark",type:"button",text:"See the pieces",onclick:()=>{$("#cart").close();$("#shop").scrollIntoView();}})));
   const t = totals(cart); $("#count").textContent = t.n; $("#subtotal").textContent = t.unknown ? money(null) : money(t.sum); $("#toCheckout").disabled = !keys.length; }
 
 /* checkout */
